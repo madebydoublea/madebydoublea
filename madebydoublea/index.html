@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Custom Shop | Local Pickup & Delivery</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 text-gray-900 font-sans">
+
+    <!-- Header -->
+    <header class="bg-white border-b py-6 sticky top-0 z-10">
+        <div class="max-w-5xl mx-auto px-4">
+            <div class="flex justify-between items-center mb-4">
+                <h1 class="text-2xl font-bold tracking-tight">CUSTOM SHOP</h1>
+            </div>
+            <nav class="flex space-x-6">
+                <a href="#home" class="text-gray-700 hover:text-black font-medium transition">Home</a>
+                <a href="examples.html" class="text-gray-700 hover:text-black font-medium transition">Examples</a>
+                <a href="#order-form" class="bg-black text-white px-4 py-2 rounded-lg font-medium hover:bg-gray-800 transition">Place Order</a>
+            </nav>
+        </div>
+    </header>
+
+    <main id="home" class="max-w-5xl mx-auto px-4 py-12">
+        <!-- Product Grid -->
+        <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-16">
+            
+            <!-- Item: Shirt -->
+            <div class="bg-white p-4 rounded-xl shadow-sm border">
+                <img src="https://placehold.co/400x400?text=Custom+Shirt" alt="Shirt" class="rounded-lg mb-4 w-full">
+                <h3 class="font-bold text-lg">Custom Tee</h3>
+                <p class="text-gray-500 text-sm mb-2">Soft cotton, custom vinyl design.</p>
+                <p class="text-blue-600 font-bold">$25.00</p>
+            </div>
+
+            <!-- Item: Mug -->
+            <div class="bg-white p-4 rounded-xl shadow-sm border">
+                <img src="https://placehold.co/400x400?text=Custom+Mug" alt="Mug" class="rounded-lg mb-4 w-full">
+                <h3 class="font-bold text-lg">Ceramic Mug</h3>
+                <p class="text-gray-500 text-sm mb-2">11oz, microwave & dishwasher safe.</p>
+                <p class="text-blue-600 font-bold">$15.00</p>
+            </div>
+
+            <!-- Item: Mousepad -->
+            <div class="bg-white p-4 rounded-xl shadow-sm border">
+                <img src="https://placehold.co/400x400?text=Mousepad" alt="Mousepad" class="rounded-lg mb-4 w-full">
+                <h3 class="font-bold text-lg">Desk Mousepad</h3>
+                <p class="text-gray-500 text-sm mb-2">Smooth cloth top, rubber base.</p>
+                <p class="text-blue-600 font-bold">$20.00</p>
+            </div>
+
+            <!-- Item: Sticker -->
+            <div class="bg-white p-4 rounded-xl shadow-sm border">
+                <img src="https://placehold.co/400x400?text=Car+Sticker" alt="Sticker" class="rounded-lg mb-4 w-full">
+                <h3 class="font-bold text-lg">Car Sticker</h3>
+                <p class="text-gray-500 text-sm mb-2">Weatherproof UV-protected vinyl.</p>
+                <p class="text-blue-600 font-bold">$10.00</p>
+            </div>
+
+        </section>
+
+        <!-- Order Form Section -->
+        <section id="order-form" class="max-w-2xl mx-auto bg-white p-8 rounded-2xl shadow-md border">
+            <h2 class="text-2xl font-bold mb-2 text-center">Place Your Order</h2>
+            <p id="form-status" class="text-gray-500 text-center mb-8">Fill this out and we'll contact you for payment.</p>
+            
+            <form id="my-form" class="space-y-6">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-sm font-medium mb-1">Name</label>
+                        <input type="text" name="name" required class="w-full border-gray-300 border rounded-lg p-2 outline-none border">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium mb-1">Phone / Email</label>
+                        <input type="text" name="contact" required class="w-full border-gray-300 border rounded-lg p-2 outline-none border">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium mb-1">Order Details (Items, Sizes, etc.)</label>
+                    <textarea name="items" rows="3" required class="w-full border-gray-300 border rounded-lg p-2 outline-none border"></textarea>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium mb-1">Delivery Preference</label>
+                    <select name="delivery" class="w-full border-gray-300 border rounded-lg p-2 border">
+                        <option>Local Pickup</option>
+                        <option>Local Delivery</option>
+                    </select>
+                </div>
+                <button type="submit" id="submit-btn" class="w-full bg-blue-600 text-white font-bold py-3 rounded-lg hover:bg-blue-700 transition">
+                    Submit Order Request
+                </button>
+            </form>
+        </section>
+
+        <script>
+            const form = document.getElementById('my-form');
+            const btn = document.getElementById('submit-btn');
+            const status = document.getElementById('form-status');
+            const scriptURL = 'https://script.google.com/macros/s/AKfycbzPQVE_KwuaxH_ktrEA0imTTvGRwjHOvHJtjMwbW9O3DLjf4kNFPnmxQyCGM7PJowez/exec'; 
+            form.addEventListener('submit', e => {
+                e.preventDefault();
+                btn.disabled = true;
+                btn.innerText = "Sending...";
+                
+                fetch(scriptURL, { 
+                    method: 'POST', 
+                    body: new FormData(form),
+                    mode: 'no-cors' // <-- ADD THIS LINE
+                })
+                    .then(response => {
+                        status.innerText = "Order Received! We will contact you shortly.";
+                        status.classList.add("text-green-600", "font-bold");
+                        form.reset();
+                        btn.innerText = "Order Sent";
+                    })
+                    .catch(error => {
+                        console.error('Error!', error.message);
+                        btn.disabled = false;
+                        btn.innerText = "Try Again";
+                    });
+            });
+        </script>
+    </main>
+
+    <footer class="py-12 text-center text-gray-400 text-sm">
+        &copy; 2026 Custom Shop. Built with Cloudflare Pages.
+    </footer>
+
+</body>
+</html>
